@@ -1,0 +1,365 @@
+# Carina Nebula Complex - NASA Nancy Grace Roman Space Telescope (Dec 2026)
+# Master: 45680 x 28406 px lossless TIFF (2.23 GB), 8-bit RGB, sRGB.
+#
+# View coordinates are master pixels. `scale` = master px per output px
+# (1.0 = native detail; >1 is supersampled, which also averages noise away).
+# `rotate` = degrees counter-clockwise (negative = clockwise).
+# Find centres with:  python -m astrowall scout projects/carina.toml
+
+[source]
+name = "carina"
+title = "Carina Nebula Complex"
+page = "https://science.nasa.gov/asset/roman/carina-nebula-complex/"
+url = "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg/jcr:content/renditions/Full-Res-For-Print.tif"
+credit = "Carina Nebula Complex, NASA Nancy Grace Roman Space Telescope. Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC). Wallpaper crop and colour grade derived from the full-resolution release."
+
+# ------------------------------------------------------------------ grades
+# Palette idea: one complementary pair across the whole series -
+# azure (OKLab hue ~240) against ember/copper (~55) - with crimson dust,
+# navy-tinted blacks and jewel-coloured stars. Region presets only bend it.
+#
+# hue_bands rows: [center_deg, width_deg, hue_shift_deg, saturation_x, lightness_x]
+# OKLab hue landmarks: red 29, orange 58, yellow 110, green 142, cyan 195,
+# azure ~240, blue 264, violet ~295, magenta 328.
+
+[grades.base]
+black_level = 0.12
+white_level = 0.95
+gamma = 0.90
+contrast = 0.32
+pivot = 0.45
+saturation = 1.30
+vibrance = 0.45
+shadow_saturation = 0.70
+gamut_fill = 0.90               # colour stops short of the sRGB wall: vivid, never neon
+hue_bands = [
+  [250, 24,  -6, 1.20, 1.00],   # pale blue haze -> azure
+  [295, 20, -12, 1.15, 1.00],   # violet -> ultramarine (one cool family)
+  [ 60, 20,  -6, 1.10, 1.00],   # amber -> copper
+  [ 30, 14,   0, 1.10, 0.96],   # crimson dust, a touch deeper
+  [355, 22,  25, 1.10, 1.00],   # mauve -> warm rose
+  [110, 25, -35, 0.70, 1.00],   # olive -> gold, calmer
+  [195, 20,  30, 0.90, 1.00],   # green-cyan -> azure
+]
+shadow_tint = [-0.004, -0.022]  # navy floor
+shadow_pow = 4.0
+highlight_tint = [0.003, 0.006] # warm cream lights
+glow = 0.07
+glow_radius = 40
+star_gain = 0.85
+star_shrink = 0.35
+star_saturation = 1.40
+vignette = 0.15
+
+[grades.wide]                   # whole-complex views: lots of tiny stars
+star_gain = 0.80
+star_shrink = 0.45
+
+[grades.cliffs]
+gamma = 0.82
+black_percentile = 0.05
+black_level = 0.15
+contrast = 0.28
+saturation = 1.40
+vibrance = 0.55
+glow = 0.10
+hue_bands = [
+  [250, 24,  -6, 1.25, 0.98],   # sky: deep azure
+  [295, 20, -15, 1.10, 1.00],
+  [ 60, 20,  -6, 1.30, 1.05],   # sunlit cliff faces: copper, lifted
+  [ 30, 16,   6, 1.25, 1.02],   # rust dust -> warm
+  [355, 24,  35, 1.20, 1.04],   # mauve cliff body -> rose-copper
+  [110, 25, -35, 0.70, 1.00],
+  [195, 20,  30, 0.90, 1.00],
+]
+
+[grades.jewel]
+contrast = 0.30
+saturation = 1.20
+glow = 0.035
+star_gain = 1.0
+star_shrink = 0.15
+star_saturation = 1.50
+hue_bands = [
+  [280, 26, -12, 1.10, 1.00],   # violet field -> indigo, kept dusky not electric
+  [250, 24,  -4, 1.05, 1.00],
+  [ 55, 20,   6, 0.80, 1.00],   # star halo: cream-gold, not orange
+  [ 30, 14,   0, 1.10, 0.97],
+  [110, 25, -35, 0.70, 1.00],
+]
+shadow_tint = [0.002, -0.020]   # indigo floor
+
+[grades.braid]
+gamma = 0.88
+saturation = 1.10
+vibrance = 0.35
+hue_bands = [
+  [ 28, 18,   4, 1.00, 1.00],   # crimson dust lane: keep, don't push (already strong)
+  [ 55, 18,  -4, 1.05, 1.00],
+  [290, 30, -25, 1.35, 1.00],   # grey-violet field -> dusky indigo
+  [250, 24,  -4, 1.10, 1.00],
+  [355, 20,  20, 1.00, 1.00],
+]
+shadow_tint = [-0.002, -0.020]
+
+[grades.forge]
+gamma = 0.92
+black_level = 0.11
+saturation = 1.05
+vibrance = 0.30
+hue_bands = [
+  [ 22, 15,   4, 0.95, 0.97],   # crimson field: hold back
+  [ 60, 18,  10, 1.00, 1.05],   # hot core -> gold
+  [350, 20,  -6, 1.00, 1.00],
+  [305, 28, -30, 1.60, 1.02],   # grey-violet wisps -> blue-violet (cool accent)
+  [250, 24,  -4, 1.30, 1.00],
+]
+shadow_tint = [0.008, -0.012]   # plum floor
+highlight_tint = [0.004, 0.014] # gold lights
+glow = 0.08
+
+[grades.golden]
+black_percentile = 0.05
+black_level = 0.15
+white_percentile = 98.5         # the giant star's glare must not set the white point
+min_range = 0.42                # flat haze: limit the stretch, keep the air
+gamma = 0.85
+contrast = 0.28
+saturation = 1.15
+vibrance = 0.40
+hue_bands = [
+  [100, 18, -15, 0.55, 1.00],   # olive haze: quiet it (the gold glow sits nearer 70)
+  [125, 20, -25, 0.45, 1.00],
+  [ 60, 20,   6, 1.05, 1.00],   # orange glow -> gold
+  [ 30, 14,   0, 1.10, 0.97],
+  [200, 30,  40, 1.40, 1.00],   # grey-green haze -> teal-blue (complement to gold)
+]
+shadow_tint = [-0.012, -0.034]  # azure shadows against gold light
+shadow_pow = 3.0
+highlight_tint = [0.004, 0.014]
+glow = 0.08
+
+[grades.seahorse]
+gamma = 0.88
+saturation = 1.35
+vibrance = 0.40
+glow = 0.04
+hue_bands = [
+  [ 65, 25,   6, 0.95, 1.04],   # amber haze -> pale gold
+  [ 30, 16,  -2, 1.25, 0.92],   # dust: deep crimson-copper
+  [110, 25, -30, 0.60, 1.00],   # olive -> gold
+  [250, 24,  -8, 1.60, 1.00],   # blue pockets: push the complement
+  [290, 22, -20, 1.50, 1.00],   # violet -> blue
+]
+shadow_tint = [-0.010, -0.018]  # teal-navy
+
+[grades.veil]
+gamma = 0.92
+contrast = 0.32
+saturation = 1.10
+vibrance = 0.35
+hue_bands = [
+  [250, 24,   4, 1.05, 1.00],   # filaments: cornflower, not cyan
+  [285, 22, -10, 1.15, 1.00],
+  [ 60, 20,  -6, 1.15, 1.00],
+  [ 30, 14,   0, 1.15, 0.97],
+  [110, 25, -35, 0.70, 1.00],
+]
+star_gain = 0.95
+star_shrink = 0.25
+star_saturation = 1.50
+
+[grades.starburst]               # 12-spike star over violet/amber clouds
+black_level = 0.14
+gamma = 0.88
+glow = 0.03                     # the star is already a light source; glow just blurs its core
+star_gain = 0.95
+star_shrink = 0.25
+hue_bands = [
+  [290, 22, -20, 1.45, 1.00],   # violet clouds -> blue-violet
+  [250, 24,  -6, 1.30, 1.00],
+  [ 60, 20,  -6, 1.10, 1.00],   # amber clouds -> copper
+  [ 30, 14,   0, 1.10, 0.96],
+  [110, 25, -35, 0.70, 1.00],
+]
+shadow_tint = [0.000, -0.022]   # blue-navy floor
+
+# ------------------------------------------------------------------ views
+# desktop (3840x2160) ------------------------------------------------------
+[[job]]
+name = "carina-complex"
+kind = "desktop"
+center = [22840, 15664]
+scale = 10.19
+grade = "wide"
+
+[[job]]
+name = "carina-complex"
+kind = "ultrawide"
+center = [22840, 15214]
+scale = 7.64
+grade = "wide"
+
+[[job]]
+name = "cosmic-cliffs"
+kind = "desktop"
+center = [22335, 20165]
+scale = 1.15
+rotate = -11.3
+grade = "cliffs"
+
+[[job]]
+name = "little-jewel-box"
+kind = "desktop"
+center = [35871, 22421]
+scale = 1.57
+grade = "jewel"
+
+[[job]]
+name = "dust-braid"
+kind = "desktop"
+center = [27824, 15570]
+scale = 1.0
+grade = "braid"
+
+[[job]]
+name = "stellar-forge"
+kind = "desktop"
+center = [31600, 11775]
+scale = 1.37
+rotate = 27.4
+grade = "forge"
+
+[[job]]
+name = "golden-hour"
+kind = "desktop"
+center = [10335, 20556]
+scale = 1.0
+grade = "golden"
+
+[[job]]
+name = "dust-seahorse"
+kind = "desktop"
+center = [11900, 17300]
+scale = 2.0
+grade = "seahorse"
+
+[[job]]
+name = "blue-veil"
+kind = "desktop"
+center = [13700, 5900]
+scale = 5.0
+grade = "veil"
+
+# phone (1320x2868) ---------------------------------------------------------
+[[job]]
+name = "carina-bubble"
+kind = "phone"
+center = [21313, 14146]
+scale = 9.6
+grade = "wide"
+
+[[job]]
+name = "dust-seahorse"
+kind = "phone"
+center = [11900, 16900]
+scale = 3.0
+grade = "seahorse"
+
+[[job]]
+name = "cosmic-cliffs"
+kind = "phone"
+center = [22024, 20420]
+scale = 1.1
+rotate = -11.3
+grade = "cliffs"
+
+[[job]]
+name = "little-jewel-box"
+kind = "phone"
+center = [35871, 22331]
+scale = 2.0
+rotate = -90
+grade = "jewel"
+
+[[job]]
+name = "dust-braid"
+kind = "phone"
+center = [27824, 15570]
+scale = 1.0
+rotate = -90
+grade = "braid"
+
+[[job]]
+name = "stellar-forge"
+kind = "phone"
+center = [31502, 11963]
+scale = 1.8
+rotate = -62.6
+grade = "forge"
+
+[[job]]
+name = "golden-hour"
+kind = "phone"
+center = [9375, 20436]
+scale = 1.5
+grade = "golden"
+
+[[job]]
+name = "starburst"
+kind = "phone"
+center = [14458, 13300]
+scale = 2.3
+grade = "starburst"
+
+[[job]]
+name = "blue-veil"
+kind = "phone"
+center = [12800, 6100]
+scale = 4.0
+grade = "veil"
+
+# instagram (1080x1350, 4:5) -------------------------------------------------
+[[job]]
+name = "carina-bubble"
+kind = "instagram"
+center = [21300, 15800]
+scale = 18.0
+grade = "wide"
+
+[[job]]
+name = "cosmic-cliffs"
+kind = "instagram"
+center = [22200, 20165]
+scale = 2.0
+rotate = -11.3
+grade = "cliffs"
+
+[[job]]
+name = "dust-seahorse"
+kind = "instagram"
+center = [11900, 17200]
+scale = 6.0
+grade = "seahorse"
+
+[[job]]
+name = "little-jewel-box"
+kind = "instagram"
+center = [35871, 22421]
+scale = 4.0
+grade = "jewel"
+
+[[job]]
+name = "starburst"
+kind = "instagram"
+center = [14458, 13100]
+scale = 4.0
+grade = "starburst"
+
+[[job]]
+name = "stellar-forge"
+kind = "instagram"
+center = [31600, 11775]
+scale = 4.0
+rotate = 27.4
+grade = "forge"

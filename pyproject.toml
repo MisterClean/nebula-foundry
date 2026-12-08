@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nebula-foundry"
+version = "0.1.0"
+description = "Star-aware wallpaper rendering from large astronomical TIFF mosaics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python-headless>=4.10",
+    "Pillow>=11",
+    "tifffile>=2024.8",
+    "imagecodecs>=2024.6",
+]
+
+[project.scripts]
+nebula-foundry = "astrowall.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["astrowall"]
